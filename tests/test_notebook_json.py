@@ -2,8 +2,7 @@
 
 import json
 
-from bs4 import BeautifulSoup
-
+from latheport import htmltree
 from latheport.converters import notebooks
 
 
@@ -25,7 +24,7 @@ def test_json_outputs_in_markdown_and_html(tmp_path):
     assert "preview" in md and "hidden" not in md
 
     notebooks.ipynb_to_html(src, dst, "ipynb", "html")
-    page = BeautifulSoup(dst.read_text(encoding="utf-8"), "html.parser")
-    blocks = [pre.get_text() for pre in page.find_all("pre")]
+    page = htmltree.parse(dst.read_text(encoding="utf-8"))
+    blocks = [pre.text() for pre in page.find_all("pre")]
     assert blocks[-1] == "preview"
     assert [json.loads(block) for block in blocks[:-1]] == values
