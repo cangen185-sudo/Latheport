@@ -6,6 +6,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
+- Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
 - Notebooks show a cell's JSON result when it has no other form. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#102](https://github.com/crisptech/Latheport/pull/102).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
